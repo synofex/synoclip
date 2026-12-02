@@ -1,0 +1,516 @@
+{
+  "gaming": {
+    "references": [
+      {
+        "video": "QdBZY2fkU-0",
+        "creator": "Rockstar Games",
+        "title": "Grand Theft Auto VI Trailer 1",
+        "views": 310212519,
+        "seconds": 90.0,
+        "cuts": 48,
+        "median_shot_s": 1.5,
+        "first_cut_s": 2.62,
+        "audio_range_db": 7.4,
+        "cut_accent_share": 0.44,
+        "audio_events": [
+          [
+            "Music",
+            "Speech"
+          ],
+          [
+            "Music",
+            "Rock and roll",
+            "Grunge"
+          ],
+          [
+            "Music",
+            "Speech",
+            "Country"
+          ]
+        ]
+      },
+      {
+        "video": "-JvI7viTwIM",
+        "creator": "Typical Gamer",
+        "title": "What Happens When You Swim Too Far in GTA 6?",
+        "views": 1046139,
+        "seconds": 51.12,
+        "cuts": 8,
+        "median_shot_s": 3.12,
+        "first_cut_s": 10.25,
+        "audio_range_db": 17.9,
+        "cut_accent_share": 0.12,
+        "audio_events": [
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Speech",
+            "Music"
+          ]
+        ]
+      },
+      {
+        "video": "RRcsAACH8Rs",
+        "creator": "Typical Gamer",
+        "title": "I Am the Best Jet Pilot in GTA 6",
+        "views": 926172,
+        "seconds": 118.12,
+        "cuts": 19,
+        "median_shot_s": 2.69,
+        "first_cut_s": 3.5,
+        "audio_range_db": 12.8,
+        "cut_accent_share": 0.37,
+        "audio_events": [
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Speech",
+            "Music"
+          ]
+        ]
+      }
+    ],
+    "profile": {
+      "music_window_share": 1.0,
+      "speech_window_share": 0.89,
+      "median_shot_s": 2.69,
+      "first_cut_s": 3.5,
+      "audio_range_db": 12.8,
+      "cut_accent_share": 0.37
+    }
+  },
+  "medical": {
+    "references": [
+      {
+        "video": "dNbdXayKhY8",
+        "creator": "Dr Karan",
+        "title": "Doctor reacts: This needs explaining #shorts",
+        "views": 88424264,
+        "seconds": 22.5,
+        "cuts": 3,
+        "median_shot_s": 5.0,
+        "first_cut_s": 6.5,
+        "audio_range_db": 21.4,
+        "cut_accent_share": 0.0,
+        "audio_events": [
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Speech",
+            "Music"
+          ]
+        ]
+      },
+      {
+        "video": "GdBMu3PbyXc",
+        "creator": "Dr Karan",
+        "title": "Doctor reacts: Is this real? #shorts",
+        "views": 44367022,
+        "seconds": 21.88,
+        "cuts": 1,
+        "median_shot_s": 10.94,
+        "first_cut_s": 13.12,
+        "audio_range_db": 16.0,
+        "cut_accent_share": 1.0,
+        "audio_events": [
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Speech",
+            "Music"
+          ]
+        ]
+      }
+    ],
+    "profile": {
+      "music_window_share": 1.0,
+      "speech_window_share": 1.0,
+      "median_shot_s": 7.97,
+      "first_cut_s": 9.81,
+      "audio_range_db": 18.7,
+      "cut_accent_share": 0.5
+    }
+  },
+  "vlog": {
+    "references": [
+      {
+        "video": "oLCAWEXebCU",
+        "creator": "Nas Daily",
+        "title": "Day 1: Flying from NYC",
+        "views": 225794,
+        "seconds": 60.12,
+        "cuts": 15,
+        "median_shot_s": 2.94,
+        "first_cut_s": 2.88,
+        "audio_range_db": 14.8,
+        "cut_accent_share": 0.67,
+        "audio_events": [
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Music",
+            "Speech"
+          ],
+          [
+            "Music",
+            "Speech"
+          ]
+        ]
+      },
+      {
+        "video": "pwA3aD2Sxok",
+        "creator": "Nas Daily",
+        "title": "The Surprising Physics of the Dead Sea.",
+        "views": 7888693,
+        "seconds": 156.62,
+        "cuts": 52,
+        "median_shot_s": 2.25,
+        "first_cut_s": 4.5,
+        "audio_range_db": 14.7,
+        "cut_accent_share": 0.73,
+        "audio_events": [
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Speech",
+            "Music"
+          ]
+        ]
+      },
+      {
+        "video": "nGWedreM4zI",
+        "creator": "Nas Daily",
+        "title": "Why Singapore has to pay you $70,000 for a baby",
+        "views": 1651803,
+        "seconds": 178.25,
+        "cuts": 42,
+        "median_shot_s": 3.75,
+        "first_cut_s": 7.5,
+        "audio_range_db": 13.3,
+        "cut_accent_share": 0.5,
+        "audio_events": [
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Speech",
+            "Music"
+          ]
+        ]
+      }
+    ],
+    "profile": {
+      "music_window_share": 1.0,
+      "speech_window_share": 1.0,
+      "median_shot_s": 2.94,
+      "first_cut_s": 4.5,
+      "audio_range_db": 14.7,
+      "cut_accent_share": 0.67
+    }
+  },
+  "podcast": {
+    "references": [
+      {
+        "video": "0nvIcyON0p0",
+        "creator": "Mel Robbins",
+        "title": "The Let Them Theory  Will Change Your Life | Mel Robbins #Shorts",
+        "views": 949954,
+        "seconds": 57.5,
+        "cuts": 2,
+        "median_shot_s": 5.0,
+        "first_cut_s": 0.12,
+        "audio_range_db": 19.6,
+        "cut_accent_share": 1.0,
+        "audio_events": [
+          [
+            "Speech"
+          ],
+          [
+            "Speech"
+          ],
+          [
+            "Speech",
+            "Music"
+          ]
+        ]
+      },
+      {
+        "video": "kQK14RfNEZg",
+        "creator": "The Diary Of A CEO Clips",
+        "title": "Rewiring your brain🤯",
+        "views": 127353,
+        "seconds": 43.25,
+        "cuts": 0,
+        "median_shot_s": 43.25,
+        "first_cut_s": 43.25,
+        "audio_range_db": 19.1,
+        "cut_accent_share": null,
+        "audio_events": [
+          [
+            "Speech",
+            "Spray"
+          ],
+          [
+            "Speech",
+            "Inside, small room"
+          ],
+          [
+            "Speech"
+          ]
+        ]
+      },
+      {
+        "video": "n-wg20xfDLk",
+        "creator": "The Diary Of A CEO Clips",
+        "title": "The origins of 'The Black Eyed Peas' 🎶",
+        "views": 200670,
+        "seconds": 44.75,
+        "cuts": 6,
+        "median_shot_s": 1.0,
+        "first_cut_s": 25.38,
+        "audio_range_db": 17.3,
+        "cut_accent_share": 0.33,
+        "audio_events": [
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Speech",
+            "Music"
+          ]
+        ]
+      }
+    ],
+    "profile": {
+      "music_window_share": 0.44,
+      "speech_window_share": 1.0,
+      "median_shot_s": 5.0,
+      "first_cut_s": 25.38,
+      "audio_range_db": 19.1,
+      "cut_accent_share": 0.67
+    }
+  },
+  "daily": {
+    "references": [
+      {
+        "video": "JRbD1ZvWwsc",
+        "creator": "BBC News",
+        "title": "Lava flows have destroyed several homes in Iceland following the eruption. #Volcano #BBCNews #Shorts",
+        "views": 33516,
+        "seconds": 26.12,
+        "cuts": 4,
+        "median_shot_s": 4.62,
+        "first_cut_s": 9.5,
+        "audio_range_db": 5.9,
+        "cut_accent_share": 0.67,
+        "audio_events": [
+          [
+            "Eruption",
+            "Outside, rural or natural",
+            "Rustling leaves",
+            "Vehicle",
+            "Wind noise (microphone)"
+          ],
+          [
+            "Eruption",
+            "Outside, rural or natural",
+            "Wind noise (microphone)",
+            "Rustling leaves",
+            "Vehicle"
+          ],
+          [
+            "Eruption",
+            "Wind noise (microphone)",
+            "Vehicle",
+            "Rustling leaves",
+            "Outside, rural or natural"
+          ]
+        ]
+      },
+      {
+        "video": "5IoegAMmgKg",
+        "creator": "BBC News",
+        "title": "Removal of hat inside Fiona the hippo was 'impossible', Cincinnati Zoo says. #BBCNews",
+        "views": 154884,
+        "seconds": 15.12,
+        "cuts": 3,
+        "median_shot_s": 2.88,
+        "first_cut_s": 7.88,
+        "audio_range_db": 4.0,
+        "cut_accent_share": 0.33,
+        "audio_events": [
+          [
+            "Silence",
+            "Vehicle",
+            "Speech"
+          ],
+          [
+            "Speech"
+          ],
+          [
+            "Speech"
+          ]
+        ]
+      },
+      {
+        "video": "DcBQnQ0Pad8",
+        "creator": "BBC News",
+        "title": "Donald Trump defends calling Vladimir Putin a 'friend'. #Trump #US #WhiteHouse #Russia #BBCNews",
+        "views": 203202,
+        "seconds": 70.62,
+        "cuts": 2,
+        "median_shot_s": 8.38,
+        "first_cut_s": 5.5,
+        "audio_range_db": 17.7,
+        "cut_accent_share": 0.5,
+        "audio_events": [
+          [
+            "Speech"
+          ],
+          [
+            "Speech"
+          ],
+          [
+            "Speech"
+          ]
+        ]
+      }
+    ],
+    "profile": {
+      "music_window_share": 0.0,
+      "speech_window_share": 0.67,
+      "median_shot_s": 4.62,
+      "first_cut_s": 7.88,
+      "audio_range_db": 5.9,
+      "cut_accent_share": 0.5
+    }
+  },
+  "finance": {
+    "references": [
+      {
+        "video": "Q-GvKMi6olo",
+        "creator": "Humphrey Yang",
+        "title": "Selling my Diet Coke Silver Bar 👀",
+        "views": 1842164,
+        "seconds": 71.0,
+        "cuts": 9,
+        "median_shot_s": 2.94,
+        "first_cut_s": 13.62,
+        "audio_range_db": 21.2,
+        "cut_accent_share": 0.33,
+        "audio_events": [
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Speech",
+            "Music"
+          ]
+        ]
+      },
+      {
+        "video": "2gOubOLfU8E",
+        "creator": "Humphrey Yang",
+        "title": "The Federal Reserve Just Raised Interest Rates For The First Time Since 2023",
+        "views": 318026,
+        "seconds": 81.25,
+        "cuts": 4,
+        "median_shot_s": 13.0,
+        "first_cut_s": 6.12,
+        "audio_range_db": 20.9,
+        "cut_accent_share": 0.75,
+        "audio_events": [
+          [
+            "Speech"
+          ],
+          [
+            "Speech"
+          ],
+          [
+            "Speech"
+          ]
+        ]
+      },
+      {
+        "video": "l6czynay_2c",
+        "creator": "Humphrey Yang",
+        "title": "What Happens When You Hit $250k Invested?",
+        "views": 200937,
+        "seconds": 75.75,
+        "cuts": 8,
+        "median_shot_s": 7.38,
+        "first_cut_s": 11.38,
+        "audio_range_db": 16.7,
+        "cut_accent_share": 0.5,
+        "audio_events": [
+          [
+            "Speech",
+            "Music"
+          ],
+          [
+            "Speech"
+          ],
+          [
+            "Speech",
+            "Music"
+          ]
+        ]
+      }
+    ],
+    "profile": {
+      "music_window_share": 0.56,
+      "speech_window_share": 1.0,
+      "median_shot_s": 7.38,
+      "first_cut_s": 11.38,
+      "audio_range_db": 20.9,
+      "cut_accent_share": 0.5
+    }
+  }
+}

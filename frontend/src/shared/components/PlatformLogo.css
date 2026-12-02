@@ -1,0 +1,20 @@
+.platform-logo {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--logo-bg, #1463ff);
+}
+.platform-logo svg {
+  width: 20px;
+  height: 20px;
+}
+.platform-logo--letters {
+  background: #e3e8f2;
+  color: var(--dim);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}

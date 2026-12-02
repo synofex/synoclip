@@ -1,0 +1,43 @@
+:root {
+  /* The whole app is drawn at this scale (1 = full size). Lower = smaller text, buttons and spacing everywhere. */
+  --ui-zoom: 0.92;
+  --brand: #1463ff;
+  --brand-hi: #0b4fe0;
+  --cyan: #12d0f5;
+  --indigo: #3b2bff;
+  --ink: #0f1218;
+  --text: #2a2f3a;
+  --dim: #5b6170;
+  --faint: #6b7080;
+  --canvas: #f4f7fc;
+  --card: #ffffff;
+  --line: #e4e9f2;
+  --line-strong: #d5dce9;
+  --brand-soft: #eaf6ff;
+  --success: #16805b;
+  --success-soft: #e9f8f1;
+  --warning: #9a5b08;
+  --warning-soft: #fff7e3;
+  --danger: #ba3545;
+  --danger-soft: #fff0f2;
+  --gradient: linear-gradient(100deg, var(--cyan), var(--brand) 52%, var(--indigo));
+  --gradient-button: linear-gradient(180deg, #3c8bff, var(--brand) 52%, var(--brand-hi));
+  --sidebar-width: 240px;
+  --sidebar-collapsed: 64px;
+  --header-height: 56px;
+  --radius: 20px;
+  --radius-small: 12px;
+  --radius-large: 22px;
+  --shadow-card:
+    inset 0 1px 0 rgb(255 255 255 / 95%), 0 0 0 1px rgb(20 60 160 / 6%),
+    0 10px 20px -12px rgb(16 24 48 / 14%), 0 28px 52px -30px rgb(16 40 120 / 26%);
+  --shadow-float: 0 18px 50px -20px rgb(16 24 48 / 34%), 0 4px 12px rgb(16 24 48 / 8%);
+  --shadow-raised:
+    inset 0 1px 0 rgb(255 255 255 / 95%), 0 2px 4px rgb(16 24 48 / 5%),
+    0 18px 34px -16px rgb(16 24 48 / 20%), 0 50px 90px -40px rgb(16 40 120 / 38%);
+  --speed-fast: 140ms;
+  --speed: 220ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: light;
+  font-family: "Inter", system-ui, "Segoe UI", sans-serif;
+}

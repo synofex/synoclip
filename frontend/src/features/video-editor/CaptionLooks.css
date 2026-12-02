@@ -1,0 +1,63 @@
+/* caption looks: a picture of each one */
+.look-groups {
+  display: grid;
+  gap: 14px;
+}
+.look-groups h4 {
+  margin: 0 0 8px;
+  color: var(--dim);
+  font-size: 12px;
+  font-weight: 600;
+}
+.look-group__toggle { display: flex; align-items: center; gap: 6px; width: 100%; padding: 6px 4px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.look-group__toggle:hover { background: #f1f5fc; color: var(--ink); }
+.look-group__toggle svg { width: 14px; height: 14px; flex: none; transition: transform .18s; }
+.is-folded .look-group__toggle svg { transform: rotate(-90deg); }
+.look-group__toggle small { margin-left: auto; padding: 1px 7px; border-radius: 99px; background: #eef1f6; font-size: 11px; font-weight: 600; }
+.look-tiles[hidden] { display: none; }
+.look-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.look-tiles button {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 0 0 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--dim);
+  font-size: 12px;
+  cursor: pointer;
+}
+.look-tiles button[aria-pressed="true"] {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px var(--brand);
+}
+.look-tiles strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.look-tiles small {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--brand-soft);
+  color: #0b47cc;
+  font-size: 11px;
+}
+.look-tiles__sample {
+  display: flex;
+  width: 100%;
+  height: 54px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #0d0e12;
+  line-height: 1;
+  white-space: nowrap;
+}
+.look-filter { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--dim); font-size: 12px; font-weight: 600; }
+.look-filter select { min-height: 32px; max-width: 190px; padding: 0 8px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); font-size: 12px; }

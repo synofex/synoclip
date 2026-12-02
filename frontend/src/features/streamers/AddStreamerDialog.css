@@ -1,0 +1,39 @@
+.add-streamer {
+  display: grid;
+  gap: 14px;
+}
+.channel-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f8faff;
+  color: var(--dim);
+  font-size: 13px;
+}
+.channel-preview.is-bad {
+  border-color: #f4c5c9;
+  background: var(--danger-soft);
+  color: #8c2633;
+}
+.channel-preview img,
+.channel-preview__ph {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  background: #e3e8f2;
+  object-fit: cover;
+}
+.channel-preview div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.channel-preview b {
+  color: var(--ink);
+  font-size: 14px;
+}

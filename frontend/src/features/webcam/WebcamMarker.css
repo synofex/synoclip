@@ -1,0 +1,125 @@
+.wcm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.wcm-bar > button:not(.button) {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wcm-bar > button[aria-pressed="true"] {
+  border-color: #c7d7ff;
+  background: var(--brand-soft);
+  color: #0b47cc;
+}
+.wcm-bar small {
+  color: var(--dim);
+  font-weight: 400;
+}
+.wcm-gap {
+  flex: 1 1 0;
+}
+.wcm-stage {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #1b2130;
+  line-height: 0;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+  outline: none;
+}
+.wcm-stage:focus-visible {
+  box-shadow: 0 0 0 3px rgb(20 99 255 / 35%);
+}
+.wcm-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(52dvh / var(--ui-zoom));
+  border-radius: 11px;
+}
+.wcm-say {
+  display: block;
+  min-width: 320px;
+  padding: 80px 20px;
+  color: #8d97ad;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+.wcm-box {
+  position: absolute;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 55%),
+    0 0 0 9999px rgb(0 0 0 / 0%);
+  cursor: move;
+  line-height: 1;
+}
+.wcm-box--cam {
+  background: rgb(20 99 255 / 22%);
+  border-color: #5b8cff;
+}
+.wcm-box--game {
+  background: rgb(18 208 245 / 18%);
+  border-color: #12d0f5;
+}
+.wcm-box.is-active {
+  border-style: solid;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 60%),
+    0 0 0 3px rgb(255 255 255 / 55%);
+}
+.wcm-box b {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 65%);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.wcm-handle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #1463ff;
+  border-radius: 50%;
+  background: #fff;
+}
+.wcm-handle--nw {
+  top: -8px;
+  left: -8px;
+  cursor: nwse-resize;
+}
+.wcm-handle--ne {
+  top: -8px;
+  right: -8px;
+  cursor: nesw-resize;
+}
+.wcm-handle--sw {
+  bottom: -8px;
+  left: -8px;
+  cursor: nesw-resize;
+}
+.wcm-handle--se {
+  bottom: -8px;
+  right: -8px;
+  cursor: nwse-resize;
+}

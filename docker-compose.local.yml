@@ -1,0 +1,47 @@
+# Syno Clips on your own computer, with Docker: one container, no domain, no HTTPS, no separate database (the
+# database is a SQLite file in the data folder).
+#
+#   docker compose -f docker-compose.local.yml up -d --build
+#
+# Then open http://localhost:8765/setup and choose the email and password of this Syno Clips. Docker asks for the
+# setup code the server printed when it started:
+#
+#   docker compose -f docker-compose.local.yml logs app | grep "setup code"
+#
+# Everything (videos, clips, models, the database) is kept in the Docker volume "syno-clips-data", inside Docker's own
+# disk. (Not a Windows folder: SQLite cannot share its database file through a Windows folder mounted into Docker.)
+# To copy a finished file out:  docker compose -f docker-compose.local.yml cp app:/data/<path> .
+#
+# Speech models (Settings, Models shows the same commands):
+#   docker compose -f docker-compose.local.yml exec app python -m studio.local_asr fetch parakeet
+#   Whisper: set WITH_WHISPER=1 in .env (or run with WITH_WHISPER=1), build again, then
+#   docker compose -f docker-compose.local.yml exec app python -m studio.local_asr fetch whisper small
+#
+# Ollama, Kokoro or Chatterbox running on this computer are reached at http://host.docker.internal:<port>.
+# To open Syno Clips from your phone or another computer on the same network, set SYNOFEX_BIND_ADDR=0.0.0.0 in .env.
+
+name: syno-clips-local
+
+services:
+  app:
+    build:
+      context: .
+      args:
+        WITH_WHISPER: ${WITH_WHISPER:-0}     # 1: the image also has Whisper
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false                     # .env is optional: everything can be set in Settings
+    environment:
+      DATABASE_URL: ""                      # empty: a SQLite file in ./data
+      SYNOFEX_PUBLIC_URL: ${SYNOFEX_PUBLIC_URL:-http://localhost:8765}
+      SYNOFEX_TRUST_PROXY: "0"              # no proxy in front: the address is the connection's own
+      SYNOFEX_WORKERS: inline               # this one container also makes the videos
+    volumes:
+      - data:/data
+    ports: ["${SYNOFEX_BIND_ADDR:-127.0.0.1}:${SYNOFEX_BIND_PORT:-8765}:8765"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+volumes:
+  data:
+    name: syno-clips-data

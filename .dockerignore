@@ -1,0 +1,12 @@
+.env
+secrets
+data
+.claude
+.git
+tests
+frontend/node_modules
+frontend/dist
+frontend/coverage
+**/__pycache__
+*.bat
+*.md
