@@ -1,5 +1,6 @@
 import type { PublishingAccountSummary } from "@/shared/api/types";
 import { PlatformLogo } from "@/shared/components/PlatformLogo";
+import { handle } from "@/shared/channelName";
 import "./AccountGroups.css";
 
 const NAMES: Record<string, string> = {
@@ -66,7 +67,7 @@ export function AccountGroups({
                       )
                     }
                   />
-                  <span>{account.name || account.label || "Account"}</span>
+                  <span>{handle(account)}</span>
                 </label>
               ))}
             </div>

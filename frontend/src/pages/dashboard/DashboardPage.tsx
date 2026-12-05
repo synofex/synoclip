@@ -15,6 +15,7 @@ import type {
   OverviewResponse,
 } from "@/shared/api/types";
 import { useAppState } from "@/state/AppStateProvider";
+import { useHandle } from "@/shared/channelName";
 import "@/pages/dashboard/DashboardPage.css";
 
 const number = new Intl.NumberFormat(undefined, {
@@ -326,6 +327,7 @@ function postStatus(post: OverviewPost) {
 
 function PublishingPanel({ overview }: { overview: OverviewResponse }) {
   const { refreshSync, snapshot } = useAppState();
+  const channel = useHandle();
   const queryClient = useQueryClient();
   const [working, setWorking] = useState("");
   const [error, setError] = useState("");
@@ -401,7 +403,7 @@ function PublishingPanel({ overview }: { overview: OverviewResponse }) {
                 <PlatformLogo platform={post.platform || ""} />
                 <div className="publishing-row__content">
                   <div className="publishing-row__top">
-                    <span>{post.account_name}</span>
+                    <span>{channel(post.account_name)}</span>
                     <span className={`status-pill${tone ? ` status-pill--${tone}` : ""}`}>
                       {label}
                     </span>

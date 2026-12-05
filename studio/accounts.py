@@ -636,10 +636,60 @@ def list_accounts() -> list:
             return {}
         from . import bilipost
         return {"bilibili": bilipost.public_bits(a)}       # never its tokens or cookie
+    if any("username" not in a and a["platform"] in ("youtube", "facebook") for a in _all()):
+        fill_usernames(ctx.uid())
     return [{"id": a["id"], "platform": a["platform"], "label": PLATFORM_NAMES[a["platform"]], "name": a["name"],
-             "added": a["added"], "detail": a.get("detail", ""), "app": a.get("app") or "server",
+             "username": username(a), "added": a["added"], "detail": a.get("detail", ""), "app": a.get("app") or "server",
              "login": "facebook" if via_facebook(a) else "", **extra(a),
              "reconnect": bool(a.get("reconnect")), "last_test": _test_brief(a.get("last_test"))} for a in _all()]
+
+
+def username(a) -> str:
+    """The account's handle, "@name", as the platforms show it ("" when it has none, or it is not known yet)."""
+    got = str(a.get("username") or "")
+    if not got and a.get("platform") in ("instagram", "tiktok") and str(a.get("name", "")).startswith("@"):
+        got = a["name"]
+    return got if not got or got.startswith("@") else "@" + got
+
+
+_filling: set = set()      # users whose older accounts are being asked for their handle
+
+
+def fill_usernames(uid: str):
+    """Accounts connected before handles were kept: each is asked for its handle once, in the background."""
+    if uid in _filling:
+        return
+    _filling.add(uid)
+
+    def run():
+        try:
+            with ctx.as_user(uid):
+                for a in _all(uid):
+                    if "username" in a or a["platform"] not in ("youtube", "facebook"):
+                        continue
+                    try:
+                        got = _ask_username(a)
+                    except Exception:  # noqa: BLE001 - only for showing: the name stays
+                        got = ""
+                    with _lock:
+                        alls = _all(uid)
+                        for x in alls:
+                            if x["id"] == a["id"]:
+                                x["username"] = got
+                        _write("accounts.json", alls, uid)
+        finally:
+            _filling.discard(uid)
+
+    threading.Thread(target=run, daemon=True, name="account-usernames").start()
+
+
+def _ask_username(a) -> str:
+    if a["platform"] == "youtube":
+        r = _check(httpx.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet", "id": a["id"][3:]},
+                             headers={"Authorization": f"Bearer {_yt_token(a)}"}, timeout=30), "Reading the channel").json()
+        return str(((r.get("items") or [{}])[0].get("snippet") or {}).get("customUrl") or "")
+    r = httpx.get(f"{FB}/{a['page_id']}", params={"fields": "username", "access_token": a["token"]}, timeout=30)
+    return str(r.json().get("username") or "") if r.status_code == 200 else ""
 
 
 def _test_brief(t):
@@ -798,6 +848,7 @@ def _youtube_finish(code: str, keys: tuple, app: dict) -> dict:
         raise ValueError("That Google account has no YouTube channel. Create one on YouTube, then connect again.")
     item = ch["items"][0]
     acc = {"id": f"yt_{item['id']}", "platform": "youtube", "name": item["snippet"]["title"], "added": time.time(),
+           "username": str(item["snippet"].get("customUrl") or ""),
            "refresh_token": tok["refresh_token"], "access_token": tok["access_token"],
            "expires": time.time() + tok.get("expires_in", 3600) - 60, **app}
     _put(acc)
@@ -1203,7 +1254,7 @@ def _facebook_finish(code: str, keys: tuple, app: dict) -> dict:
                          + ". In your Meta app add the use case \"Manage everything on your Page\" with these permissions "
                          "(not a Facebook Login for Business configuration), then press Connect again and allow them.")
     note = {}
-    pages = _facebook_pages(long["access_token"], keys, "id,name,access_token,tasks", "pages_manage_posts", note)
+    pages = _facebook_pages(long["access_token"], keys, "id,name,username,access_token,tasks", "pages_manage_posts", note)
     no_role = [p for p in pages if p.get("access_token") and "CREATE_CONTENT" not in (p.get("tasks") or ["CREATE_CONTENT"])]
     pages = [p for p in pages if p.get("access_token") and ("CREATE_CONTENT" in (p.get("tasks") or ["CREATE_CONTENT"]))]
     print(f"[facebook connect] pages={len(pages)} skipped_no_role={len(no_role)} "
@@ -1214,6 +1265,7 @@ def _facebook_finish(code: str, keys: tuple, app: dict) -> dict:
     first = None
     for p in pages:
         acc = {"id": f"fb_{p['id']}", "platform": "facebook", "name": p.get("name") or "Facebook Page",
+               "username": str(p.get("username") or ""),
                "added": time.time(), "page_id": str(p["id"]), "token": p["access_token"], "token_time": time.time(),
                # kept for Test connection: the person's own sign-in shows which permissions they granted and their
                # role on the Page. Stored like every other token (never sent to a page).

@@ -13,6 +13,7 @@ import {
 
 import { Icon } from "@/layout/Icon";
 import { api } from "@/shared/api/client";
+import { handle } from "@/shared/channelName";
 import type { ClipSummary, JobSummary } from "@/shared/api/types";
 import { useAppState } from "@/state/AppStateProvider";
 import "@/pages/clip-editor/ClipEditorPage.css";
@@ -657,7 +658,7 @@ function PublishTab({
                       <label
                         key={account.id}
                         className={accounts.includes(account.id) ? "is-on" : ""}
-                        title={account.name}
+                        title={handle(account)}
                       >
                         <input
                           type="checkbox"
@@ -670,7 +671,7 @@ function PublishTab({
                             })
                           }
                         />
-                        <span>{account.name || "Account"}</span>
+                        <span>{handle(account)}</span>
                       </label>
                     ))}
                   </div>

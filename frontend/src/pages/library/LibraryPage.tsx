@@ -20,6 +20,7 @@ import { Thumb, useClipVotes, type Vote } from "@/features/votes/useClipVotes";
 import { PlatformLogo } from "@/shared/components/PlatformLogo";
 import { Pager } from "@/shared/components/Pager";
 import { useAppState } from "@/state/AppStateProvider";
+import { useHandle } from "@/shared/channelName";
 import "@/pages/library/LibraryPage.css";
 
 type Filter = "all" | "working" | "ready" | "failed";
@@ -59,13 +60,14 @@ const POST_WORD: Record<string, string> = {
 
 /** Under a clip: each account it was posted (or is waiting to be posted) to, with the platform's logo. */
 function ClipPosts({ clip }: { clip: ClipSummary }) {
+  const channel = useHandle();
   const posts = Object.entries(clip.posts ?? {}).filter(([, post]) => post.status !== "cancelled");
   if (!posts.length) return null;
   return (
     <ul className="library-posts" aria-label="Posted to">
       {posts.map(([id, post]) => {
         const status = post.status || "scheduled";
-        const label = post.account_name || post.platform || "Account";
+        const label = channel(post.account_name) || post.platform || "Account";
         const inner = (
           <>
             <PlatformLogo platform={post.platform || ""} />

@@ -171,6 +171,8 @@ export interface JobSummary {
 export interface PublishingAccountSummary {
   id: string;
   name?: string;
+  /** "@name", as the platform shows it; empty when it has none. */
+  username?: string;
   label?: string;
   platform?: string;
   [key: string]: unknown;

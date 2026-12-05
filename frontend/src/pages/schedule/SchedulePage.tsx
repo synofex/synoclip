@@ -7,6 +7,7 @@ import { PlatformLogo } from "@/shared/components/PlatformLogo";
 import { api } from "@/shared/api/client";
 import type { PublishingAccountSummary } from "@/shared/api/types";
 import { useAppState } from "@/state/AppStateProvider";
+import { handle, useHandle } from "@/shared/channelName";
 import "@/pages/schedule/SchedulePage.css";
 import { ask, tell } from "@/shared/components/dialogs";
 
@@ -226,7 +227,7 @@ export function AccountPicker({
                     onChange={(event) => toggle(account.id, event.target.checked)}
                   />
                   <span>
-                    <b>{account.name || account.label || "Publishing account"}</b>
+                    <b>{handle(account)}</b>
                     {account.label && account.label !== account.name && <small>{account.label}</small>}
                   </span>
                 </label>
@@ -659,6 +660,7 @@ function PostRow({
   refresh: () => Promise<void>;
 }) {
   const [moving, setMoving] = useState(false);
+  const channel = useHandle();
   const [at, setAt] = useState(localInput(post.due_at));
   const [busy, setBusy] = useState(false);
   const action = async (name: "cancel" | "retry") => {
@@ -706,7 +708,7 @@ function PostRow({
         <h3>{post.title || "Post"}</h3>
         <p>
           <PlatformMark platform={post.platform} />
-          <b>{post.account_name}</b>
+          <b>{channel(post.account_name, post.account)}</b>
           <i>·</i>
           {post.post_type === "photo"
             ? "Photo post"
@@ -837,7 +839,7 @@ function Queue({
       out.set(account.id, {
         key: account.id,
         platform: String(account.platform || ""),
-        name: String(account.name || account.label || "Account"),
+        name: handle(account),
         detail: String(account.detail || ""),
       });
     for (const post of every)
