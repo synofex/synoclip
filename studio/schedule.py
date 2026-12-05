@@ -363,7 +363,7 @@ def items(limit: int = 200) -> dict:
     def show(p):
         j = jobs.get(p["job"]) or {}
         c = next((k for k in j.get("clips", []) if k["id"] == p["clip"]), {})
-        return {k: p.get(k) for k in ("id", "status", "due_at", "posted_at", "platform", "account_name", "title", "url", "error", "waiting", "hold")} | {
+        return {k: p.get(k) for k in ("id", "status", "due_at", "posted_at", "platform", "account", "account_name", "title", "url", "error", "waiting", "hold")} | {
             "job": p["job"], "clip": p["clip"], "cover": f"/media/{p['job']}/{c['cover']}" if c.get("cover") else "",
             "upload": j.get("kind") == "post" and not j.get("post_type"), "post_type": j.get("post_type", ""),
             "rights_hold": p.get("status") == "held" and p.get("error") == live_rights.REVIEW_REQUIRED,

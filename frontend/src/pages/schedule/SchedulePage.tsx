@@ -19,6 +19,8 @@ interface SchedulePost {
   due_at: number;
   posted_at?: number;
   platform: string;
+  /** The account it goes to. */
+  account?: string;
   account_name: string;
   title: string;
   url?: string;
@@ -773,29 +775,55 @@ function PostRow({
   );
 }
 
-const GROUPS: Array<[string, string]> = [
+/** Posts shown per page. */
+const QUEUE_PAGE = 10;
+const PLATFORM_NAMES: Record<string, string> = {
+  facebook: "Facebook",
+  instagram: "Instagram",
+  youtube: "YouTube",
+  tiktok: "TikTok",
+  bilibili: "Bilibili",
+};
+
+/** One channel a post can go to: its account, or for a post whose account is gone, the name it was posted under. */
+interface QueueChannel {
+  key: string;
+  platform: string;
+  name: string;
+  detail: string;
+}
+const channelOf = (post: SchedulePost) => post.account || `name:${post.account_name}`;
+/** The posts of an opened channel, by what state they are in. */
+const STATES: Array<[string, string]> = [
+  ["all", "All"],
   ["held", "On hold"],
   ["scheduled", "Scheduled"],
   ["posted", "Posted"],
-  ["failed", "Failed"],
-  ["cancelled", "Cancelled"],
 ];
-/** Posts shown per page in each group. */
-const QUEUE_PAGE = 10;
+const stateOf = (post: SchedulePost) => (post.status === "posting" ? "scheduled" : post.status);
+/** The scheduled posts at the top, then every other post; in both, the latest time first (posted at, or when it is due). */
+const order = (a: SchedulePost, b: SchedulePost) =>
+  Number(stateOf(b) === "scheduled") - Number(stateOf(a) === "scheduled") ||
+  (b.posted_at || b.due_at) - (a.posted_at || a.due_at);
 
-/** Every post, grouped by what state it is in; one group at a time, ten to a page. */
+/** The posts by channel: a card for every channel, grouped by platform; a card opens its posts. */
 function Queue({
   data,
   error,
   refresh,
+  accounts,
 }: {
+  accounts: PublishingAccountSummary[];
   data: ScheduleData | null;
   error: string;
   refresh: () => Promise<void>;
 }) {
-  const [tab, setTab] = useState("");
   const [page, setPage] = useState(1);
-  const posts = useMemo(() => {
+  /** The platforms ticked (none: all of them), and the channel opened (none: the cards). */
+  const [platforms, setPlatforms] = useState<string[]>([]);
+  const [opened, setOpened] = useState("");
+  const [state, setState] = useState("all");
+  const every = useMemo(() => {
     const seen = new Set<string>();
     return [...(data?.upcoming ?? []), ...(data?.recent ?? [])].filter((post) => {
       if (seen.has(post.id)) return false;
@@ -803,21 +831,42 @@ function Queue({
       return true;
     });
   }, [data]);
-  const groupOf = (post: SchedulePost) => (post.status === "posting" ? "scheduled" : post.status);
-  const counts: Record<string, number> = Object.fromEntries(
-    GROUPS.map(([key]) => [key, posts.filter((post) => groupOf(post) === key).length]),
-  );
-  const tabs = GROUPS.filter(
-    ([key]) => ["held", "scheduled", "posted"].includes(key) || counts[key],
-  );
-  const open =
-    (counts[tab] ? tab : "") ||
-    ["scheduled", "held", "posted", "failed", "cancelled"].find((key) => counts[key]) ||
-    "scheduled";
-  const list = posts.filter((post) => groupOf(post) === open);
+  const channels = useMemo(() => {
+    const out = new Map<string, QueueChannel>();
+    for (const account of accounts)
+      out.set(account.id, {
+        key: account.id,
+        platform: String(account.platform || ""),
+        name: String(account.name || account.label || "Account"),
+        detail: String(account.detail || ""),
+      });
+    for (const post of every)
+      if (!out.has(channelOf(post)))
+        out.set(channelOf(post), {
+          key: channelOf(post),
+          platform: post.platform,
+          name: post.account_name,
+          detail: "",
+        });
+    return [...out.values()];
+  }, [accounts, every]);
+  const platformList = [...new Set(channels.map((channel) => channel.platform))].filter(Boolean);
+  const channel = channels.find((item) => item.key === opened);
+  const postsOf = (key: string) => every.filter((post) => channelOf(post) === key);
+  const onPlatform = (platform: string) =>
+    every.filter((post) => post.platform === platform).length;
+  const shownPlatforms = platforms.length ? platforms : platformList;
+  const ofChannel = channel ? [...postsOf(channel.key)].sort(order) : [];
+  const inState = (key: string) =>
+    key === "all" ? ofChannel : ofChannel.filter((post) => stateOf(post) === key);
+  const list = inState(state);
   const pages = Math.max(1, Math.ceil(list.length / QUEUE_PAGE));
   const current = Math.min(page, pages);
-  const label = GROUPS.find(([key]) => key === open)?.[1] ?? "";
+  const go = (key: string) => {
+    setOpened(key);
+    setState("all");
+    setPage(1);
+  };
   return (
     <section className="schedule-section">
       <header>
@@ -827,49 +876,145 @@ function Queue({
         </div>
         <span>{data?.upcoming.length || 0} waiting</span>
       </header>
-      <div className="queue-tabs" role="tablist" aria-label="Posts by state">
-        {tabs.map(([key, name]) => (
-          <button
-            type="button"
-            role="tab"
-            key={key}
-            aria-selected={open === key}
-            className={`queue-tab queue-tab--${key}`}
-            onClick={() => {
-              setTab(key);
-              setPage(1);
-            }}
+      <div className="queue-tabs" role="tablist" aria-label="Posts">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={!platforms.length}
+          className="queue-tab queue-tab--all"
+          onClick={() => {
+            setPlatforms([]);
+            go("");
+          }}
+        >
+          All
+          <b>{every.length}</b>
+        </button>
+        {platformList.map((platform) => (
+          <label
+            key={platform}
+            className={`queue-tab queue-tab--platform${platforms.includes(platform) ? " is-on" : ""}`}
           >
-            {name}
-            <b>{counts[key]}</b>
-          </button>
+            <input
+              type="checkbox"
+              checked={platforms.includes(platform)}
+              onChange={(event) => {
+                const on = event.target.checked;
+                setPlatforms((old) =>
+                  on ? [...old, platform] : old.filter((item) => item !== platform),
+                );
+                go("");
+              }}
+            />
+            <PlatformLogo platform={platform} />
+            {PLATFORM_NAMES[platform] || platform}
+            <b>{onPlatform(platform)}</b>
+          </label>
         ))}
       </div>
-      <div className="schedule-post-list">
-        {list.slice((current - 1) * QUEUE_PAGE, current * QUEUE_PAGE).map((post) => (
-          <PostRow
-            post={post}
-            past={post.status === "posted" || post.status === "cancelled"}
-            refresh={refresh}
-            key={post.id}
-          />
-        ))}
-        {data && !list.length && (
-          <div className="schedule-empty">
-            <b>Nothing {label.toLowerCase()}</b>
-            <span>Create a post above or schedule a finished clip from the Library.</span>
+      {!opened && (
+        <div className="queue-groups">
+          {shownPlatforms.map((platform) => (
+            <div className="queue-group" key={platform}>
+              <h3>
+                <PlatformLogo platform={platform} />
+                {PLATFORM_NAMES[platform] || platform}
+              </h3>
+              <div className="queue-cards">
+                {channels
+                  .filter((item) => item.platform === platform)
+                  .map((item) => {
+                    const count = postsOf(item.key).length;
+                    return (
+                      <button
+                        type="button"
+                        className="queue-card"
+                        key={item.key}
+                        onClick={() => go(item.key)}
+                      >
+                        <PlatformLogo platform={item.platform} />
+                        <span>
+                          <b>{item.name}</b>
+                          {item.detail && <small>{item.detail}</small>}
+                          <em>
+                            {count ? `${count} post${count === 1 ? "" : "s"}` : "No posts yet"}
+                          </em>
+                        </span>
+                      </button>
+                    );
+                  })}
+              </div>
+            </div>
+          ))}
+          {!data && !error && <div className="schedule-empty">Loading schedule…</div>}
+          {data && !shownPlatforms.length && (
+            <div className="schedule-empty">
+              <b>No channels yet</b>
+              <span>Connect an account on the Integrations page to post to it.</span>
+            </div>
+          )}
+        </div>
+      )}
+      {opened && (
+        <>
+          <div className="queue-opened">
+            <button type="button" className="button button--small" onClick={() => go("")}>
+              ← All channels
+            </button>
+            {channel && <PlatformLogo platform={channel.platform} />}
+            <span>
+              <b>{channel?.name}</b>
+              {channel?.detail && <small>{channel.detail}</small>}
+            </span>
           </div>
-        )}
-        {!data && !error && <div className="schedule-empty">Loading schedule…</div>}
-      </div>
-      <Pager
-        page={current}
-        pages={pages}
-        total={list.length}
-        size={QUEUE_PAGE}
-        label={`${label} posts`}
-        onPage={setPage}
-      />
+          <div className="queue-tabs queue-tabs--states" role="tablist" aria-label="Posts by state">
+            {STATES.map(([key, name]) => (
+              <button
+                type="button"
+                role="tab"
+                key={key}
+                aria-selected={state === key}
+                className={`queue-tab queue-tab--${key}`}
+                onClick={() => {
+                  setState(key);
+                  setPage(1);
+                }}
+              >
+                {name}
+                <b>{inState(key).length}</b>
+              </button>
+            ))}
+          </div>
+          <div className="schedule-post-list">
+            {list.slice((current - 1) * QUEUE_PAGE, current * QUEUE_PAGE).map((post) => (
+              <PostRow
+                post={post}
+                past={post.status === "posted" || post.status === "cancelled"}
+                refresh={refresh}
+                key={post.id}
+              />
+            ))}
+            {data && !list.length && (
+              <div className="schedule-empty">
+                <b>
+                  {state === "all"
+                    ? "No posts on this channel yet"
+                    : `Nothing ${(STATES.find(([key]) => key === state)?.[1] || "").toLowerCase()} here`}
+                </b>
+                <span>Create a post above or schedule a finished clip from the Library.</span>
+              </div>
+            )}
+          </div>
+          <Pager
+            page={current}
+            pages={pages}
+            total={list.length}
+            size={QUEUE_PAGE}
+            label="Posts"
+            onPage={setPage}
+          />
+        </>
+      )}
     </section>
   );
 }
@@ -1010,7 +1155,7 @@ export function SchedulePage() {
           />
         )}
       </section>
-      <Queue data={data} error={error} refresh={refresh} />
+      <Queue data={data} error={error} refresh={refresh} accounts={accounts} />
     </div>
   );
 }

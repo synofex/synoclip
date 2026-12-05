@@ -176,3 +176,32 @@
 .queue-tab--posted[aria-selected=true] { border-color:#bfe3cd; background:var(--success-soft); color:var(--success); }
 .queue-tab--failed[aria-selected=true] { border-color:#efbfc5; background:var(--danger-soft); color:var(--danger); }
 .schedule-section>header>span { background:#eceff5; color:var(--dim); }
+.queue-tab--all[aria-selected=true] { border-color:#c9d3e3; background:#eef2f8; color:var(--ink); }
+
+/* the queue by platform: tick one or more, and their channels show under the tabs */
+.queue-tab--platform { position:relative; }
+.queue-tab--platform input { margin:0; accent-color:var(--brand-hi); }
+.queue-tab--platform.is-on { border-color:#b9d2f8; background:var(--brand-soft); color:var(--brand-hi); }
+.queue-tab--platform.is-on b { background:#fff; color:var(--brand-hi); }
+.queue-tab .platform-logo { flex:none; width:20px; height:20px; border-radius:6px; }
+.queue-tab .platform-logo svg { width:12px; height:12px; }
+/* a card for every channel, under its platform */
+.queue-groups { display:grid; gap:18px; margin-top:14px; }
+.queue-group h3 { display:flex; align-items:center; gap:8px; margin:0 0 8px; color:var(--ink); font-size:14px; }
+.queue-group h3 .platform-logo { width:22px; height:22px; border-radius:7px; }
+.queue-group h3 .platform-logo svg { width:13px; height:13px; }
+.queue-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; }
+.queue-card { display:flex; align-items:center; gap:12px; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:#fff; color:var(--ink); text-align:left; cursor:pointer; transition:border-color .15s,box-shadow .15s; }
+.queue-card:hover { border-color:#b9d2f8; box-shadow:0 4px 14px #1d4ed814; }
+.queue-card .platform-logo { flex:none; width:36px; height:36px; border-radius:10px; }
+.queue-card .platform-logo svg { width:20px; height:20px; }
+.queue-card span:last-child { display:grid; gap:2px; min-width:0; line-height:1.25; }
+.queue-card b { overflow:hidden; font-size:14px; font-weight:700; text-overflow:ellipsis; white-space:nowrap; }
+.queue-card small { overflow:hidden; color:var(--dim); font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
+.queue-card em { color:var(--brand-hi); font-size:12px; font-style:normal; font-weight:650; }
+.queue-opened { display:flex; align-items:center; gap:10px; margin:14px 0 6px; }
+.queue-opened .platform-logo { width:28px; height:28px; border-radius:8px; }
+.queue-opened .platform-logo svg { width:16px; height:16px; }
+.queue-opened span { display:grid; line-height:1.25; }
+.queue-opened small { color:var(--dim); font-size:12px; }
+.queue-tabs--states { margin:6px 0 4px; }
