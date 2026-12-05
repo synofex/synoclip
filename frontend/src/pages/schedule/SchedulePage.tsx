@@ -95,7 +95,7 @@ function when(seconds: number) {
         : diff === -1
           ? "Yesterday"
           : date.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" });
-  return `${day}, ${date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
+  return `${day}, ${date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true })}`;
 }
 function duration(value: number) {
   const seconds = Math.max(0, Math.round(value || 0));
